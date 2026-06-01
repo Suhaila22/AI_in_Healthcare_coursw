@@ -20,7 +20,7 @@ import FinalAssessment from '@/components/FinalAssessment';
 import {
   BookOpen, Award, Clock, ChevronLeft,
   CheckCircle, Play, Lock, Star, BarChart2, Target,
-  Home as HomeIcon, FileText
+  Home as HomeIcon, FileText, Code
 } from 'lucide-react';
 
 const HERO_IMAGE = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663719349233/nud9xcjxYqhSXCtM4vpZRm/hero_ai_healthcare-VJW8TqPZcco6s2SV3FbUyc.webp';
@@ -177,16 +177,26 @@ export default function Home() {
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl">🏥</div>
               <span className="text-white font-bold text-lg" style={{ fontFamily: 'Tajawal' }}>AI Healthcare Academy</span>
             </div>
-            {progress.studentName && (
-              <button
-                onClick={() => setView('dashboard')}
+            <div className="flex items-center gap-2">
+              <a
+                href="/exercises"
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-all text-sm"
                 style={{ fontFamily: 'Cairo' }}
               >
-                <BarChart2 size={16} />
-                لوحة التحكم
-              </button>
-            )}
+                <Code size={16} />
+                تمارين بايثون
+              </a>
+              {progress.studentName && (
+                <button
+                  onClick={() => setView('dashboard')}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-all text-sm"
+                  style={{ fontFamily: 'Cairo' }}
+                >
+                  <BarChart2 size={16} />
+                  لوحة التحكم
+                </button>
+              )}
+            </div>
           </nav>
 
           {/* Hero Content */}
@@ -239,14 +249,24 @@ export default function Home() {
                   </div>
                 </div>
 
-                <button
-                  onClick={handleStartCourse}
-                  className="group flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-lg transition-all hover:scale-105 active:scale-95"
-                  style={{ fontFamily: 'Tajawal', background: 'linear-gradient(135deg, #10b981, #059669)', boxShadow: '0 8px 32px rgba(16,185,129,0.4)' }}
-                >
-                  <Play size={20} className="group-hover:translate-x-1 transition-transform" />
-                  {progress.studentName ? 'متابعة الدورة' : 'ابدأ الدورة مجاناً'}
-                </button>
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <button
+                    onClick={handleStartCourse}
+                    className="group flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-lg transition-all hover:scale-105 active:scale-95"
+                    style={{ fontFamily: 'Tajawal', background: 'linear-gradient(135deg, #10b981, #059669)', boxShadow: '0 8px 32px rgba(16,185,129,0.4)' }}
+                  >
+                    <Play size={20} className="group-hover:translate-x-1 transition-transform" />
+                    {progress.studentName ? 'متابعة الدورة' : 'ابدأ الدورة مجاناً'}
+                  </button>
+                  <a
+                    href="/exercises"
+                    className="group flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-lg transition-all hover:scale-105 active:scale-95"
+                    style={{ fontFamily: 'Tajawal', background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)', boxShadow: '0 8px 32px rgba(139,92,255,0.4)' }}
+                  >
+                    <Code size={20} className="group-hover:translate-x-1 transition-transform" />
+                    تمارين بايثون
+                  </a>
+                </div>
               </div>
 
               {/* Stats Cards */}
@@ -254,8 +274,8 @@ export default function Home() {
                 {[
                   { icon: '🤖', label: 'وحدة تعليمية', value: '11', color: '#3b82f6' },
                   { icon: '📊', label: 'اختبار تفاعلي', value: '11', color: '#10b981' },
-                  { icon: '🃏', label: 'بطاقة تعليمية', value: '50+', color: '#f59e0b' },
-                  { icon: '🎓', label: 'شهادة إتمام', value: '1', color: '#8b5cf6' },
+                  { icon: '💻', label: 'تمارين بايثون', value: '9', color: '#8b5cf6' },
+                  { icon: '🎓', label: 'شهادة إتمام', value: '1', color: '#f59e0b' },
                 ].map((stat, idx) => (
                   <div
                     key={idx}
